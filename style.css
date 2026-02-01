@@ -1,0 +1,230 @@
+/* Variáveis de Cores (Paleta Pastel) */
+:root {
+  --bg-color: #fff0f5; /* Lavanda avermelhada bem clara */
+  --pink: #ffb7b2;
+  --lilac: #e0bbe4;
+  --beige: #ffdfd3;
+  --text: #6a5d7b; /* Roxo escuro para leitura confortável */
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Quicksand", sans-serif; /* Fonte do corpo */
+  background-color: var(--bg-color);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+.signature {
+  font-family: "Pacifico", cursive; /* Fonte dos títulos */
+  color: #957dad;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
+  position: relative;
+  z-index: 2; /* Fica acima das partículas */
+}
+
+/* Hero Section */
+.hero {
+  height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, var(--white), var(--bg-color));
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  animation: pulse 2s infinite;
+}
+
+.subtitle {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+}
+
+/* Botão Animado */
+.btn-animado {
+  background: var(--pink);
+  color: var(--white);
+  padding: 12px 30px;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(255, 183, 178, 0.4);
+  transition: transform 0.3s;
+  display: inline-block;
+}
+
+.btn-animado:hover {
+  transform: scale(1.1);
+  background: #ff9e99;
+}
+
+/* Seções Gerais */
+.section {
+  padding: 60px 20px;
+}
+
+/* Timeline */
+.timeline {
+  border-left: 3px dashed var(--lilac);
+  margin: 40px auto;
+  padding-left: 20px;
+  text-align: left;
+  max-width: 500px;
+}
+
+.event {
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.event .icon {
+  position: absolute;
+  left: -36px;
+  background: var(--white);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 30px;
+  border: 2px solid var(--lilac);
+}
+
+/* Destaque Emocional */
+.highlight {
+  background: var(--lilac);
+  color: var(--white);
+  padding: 50px 20px;
+  font-size: 1.5rem;
+  font-family: "Pacifico", cursive;
+}
+
+/* Galeria Polaroid */
+.polaroid-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.polaroid {
+  background: var(--white);
+  padding: 15px 15px 40px 15px; /* Mais padding embaixo pra legenda */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  transform: rotate(-3deg);
+  transition: transform 0.3s;
+  max-width: 250px;
+}
+
+.polaroid:nth-child(even) {
+  transform: rotate(3deg);
+}
+
+.polaroid:hover {
+  transform: rotate(0) scale(1.05);
+  z-index: 10;
+}
+
+.polaroid img {
+  width: 100%;
+  border-radius: 4px;
+}
+
+.polaroid p {
+  font-family: "Pacifico", cursive;
+  margin-top: 10px;
+  color: #555;
+}
+
+/* Carta */
+.letter-section {
+  background-image: url('data:image/svg+xml;utf8,<svg width="20" height="20" xmlns="http://www.w3.org/2000/svg"><circle cx="2" cy="2" r="1" fill="%23E0BBE4" /></svg>'); /* Pontinhos sutis */
+}
+
+.letter-container {
+  background: var(--white);
+  padding: 40px;
+  border-radius: 10px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+  max-width: 600px;
+  border: 1px solid var(--beige);
+}
+
+.signature {
+  margin-top: 30px;
+  font-size: 1.3rem;
+}
+
+/* Timer */
+#timer {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--pink);
+  margin-top: 20px;
+  background: var(--white);
+  display: inline-block;
+  padding: 15px 30px;
+  border-radius: 20px;
+  border: 2px dashed var(--pink);
+}
+
+/* Footer */
+footer {
+  background: var(--text);
+  color: var(--white);
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* Animações */
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Partículas Flutuantes (Fundo) */
+.particle {
+  position: fixed;
+  bottom: -10px;
+  background-color: rgba(255, 183, 178, 0.5); /* Rosa transparente */
+  border-radius: 50%;
+  pointer-events: none;
+  animation: floatUp 10s linear infinite;
+  z-index: 0;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100vh);
+    opacity: 0;
+  }
+}
